@@ -1,21 +1,16 @@
-# Architecture QGate — SPARK 0.0.2
+# SPARK 품질 게이트
 
-**Source baseline** and **functional acceptance** are separately gated. This page reports only verified evidence, not inferred results.
+SPARK는 **소스가 재현 가능하다**는 판단과 **외부 서비스에서 기능이 실제 수행된다**는 판단을 분리합니다. 6.5 문서 개정은 새 Git Clone의 설치 재현, 네 모듈 매뉴얼·소스 대조, Wiki 동기화 및 공개 자료 보안 검사를 추가로 요구합니다. 구체적인 빌드별 결과와 최신 실행 증거는 [ARCH QGate](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/ARCH_QGate.md)를 참조하십시오.
 
-| Verification | Status | Evidence or limit |
-|---|---|---|
-| Runtime and package version | PASS | `0.0.2` aligned |
-| Four module regression | **PASS 348/348** | 2026-10-27 local Node suite, failure 0 and skip 0; details in [source QGate](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/ARCH_QGate.md) |
-| JavaScript / PowerShell / JSON syntax | **PASS** | JS source validation; PowerShell 22/22; JSON parsing and source integrity gates |
-| Transport health / tunnel control plane | PASS (observed session) | Running Bearer-authenticated local endpoint, verified tunnel identity |
-| UI theme compilation | PASS | `chatgpt-ui:validate`, CSS/schema |
-| CII display mask in inspected user bubbles | PASS (observed session) | Exact-prefix visual projection; underlying message bytes preserved |
-| CII CDP breakpoint attached | PASS (observed session) | Two eligible Windows ChatGPT renderer targets |
-| CII local Prefix copy | PASS (observed session) | At least one window with call-frame `forwarded` observations |
-| Native IPC / TLS / server received Prefix | **NOT OBSERVED** | Renderer CDP validation is not proof of delivery |
-| All ChatGPT submit paths | **NOT VERIFIED** | Voice, edit/resend, native background paths and app upgrades |
-| Clipboard / edit / export / accessibility Prefix hiding | **NOT VERIFIED** | CSS projection alone cannot establish behavior |
-| Actual Windows reboot / manually interacting with Tray icon | **NOT VERIFIED** | Static/isolated Tray and lifecycle tests are distinct |
-| Public root commit and Wiki publication | Verify remotely | GitHub links in [Release](Release) |
+| 검증 종류 | 확인할 증거 |
+|---|---|
+| 소스·형식 | Node 테스트·PowerShell 파서·JSON·링크·라이선스 |
+| 새 환경 설치 | 새로운 PowerShell에서 Clone·Init·설정·시작·복구 |
+| MCP 연결 | Tunnel 연결·인증·10개 도구의 실제 호출 |
+| Windows UI | Theme 표시·CDP 연결·사용자 입력 보존 |
+| 대화 Backup | 파일 존재·원본 구조·SHA-256·최신 턴 완료 |
+| CII | Request Prefix 결합, Send Gate, Display Mask, 실제 송신 경로 |
+| Public 보안 | Private 이력·개인 자료 제외, 검증된 공개 스냅샷 |
+| GitHub CI | Windows·Ubuntu 자동 회귀 |
 
-The [authoritative QGate](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/ARCH_QGate.md) records the immutable 0.0.2 baseline test count and explicit residual risks. A `PASS` from an earlier build is not silently carried forward to a changed build.
+정상적인 서비스 Health가 원격 MCP 도구 호출 성공을 대신하지는 않습니다. 공개 소개 문서에는 임시 테스트 횟수를 복사하지 않으며, QGate에서 테스트 수행 시점·환경·범위를 확인합니다.

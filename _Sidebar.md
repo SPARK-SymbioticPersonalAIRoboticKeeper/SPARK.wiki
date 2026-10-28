@@ -1,15 +1,21 @@
-## SPARK 0.0.2
+## SPARK
 
-- [Home](Home)
-- [Getting Started](Getting-Started)
-- **1. [Transport](Transport)**
-- **2. [UI](UI)**
-- **3. [Log](Log)**
-- **4. [CII](CII)**
-- [Architecture](Architecture)
-- [Architecture QGate](Architecture-QGate)
-- [Release Policy](Release)
+- **[프로젝트 소개](Home)**
+- **[설치 시작하기](Getting-Started)**
+
+### 모듈
+
+1. [spark_transport](spark_transport)
+2. [spark_ui](spark_ui)
+3. [spark_log](spark_log)
+4. [spark_cii](spark_cii)
+
+### 설계와 품질
+
+- [아키텍처](Architecture)
+- [품질 게이트](Architecture-QGate)
+- [릴리스 정책](Release)
 
 ---
 
-- [Public Source](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK)
+[Public 소스](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK)

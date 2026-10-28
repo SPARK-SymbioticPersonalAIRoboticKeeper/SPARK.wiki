@@ -1,32 +1,72 @@
-# SPARK — Symbiotic Personal AI Robotic Keeper
+# SPARK
+### Symbiotic Personal AI Robotic Keeper
 
-**Public release: 0.0.2** · Windows-first · MCP protocol `2026-07-28`
+![SPARK 로고](spark_icon2.png)
 
-SPARK connects ChatGPT to approved Windows filesystem and non-elevated process operations through an authenticated MCP Transport and HTTPS tunnel. Four modules share a coherent versioned source baseline.
+**ChatGPT와 Windows 작업 환경을 안전하게 연결하는 모듈형 오픈소스 프로젝트**
 
-| Module | Purpose | Manual |
-|---|---|---|
-| Transport | Ten MCP tools, Bearer auth, allowed roots, lifecycle and tunnel diagnostics | [Transport](Transport) |
-| UI | ChatGPT CDP theme, route/response observations, Tray and AutoStart | [UI](UI) |
-| Log | Chat/Work JSONL backup and read-only offline viewer | [Log](Log) |
-| CII | Attach configured instruction Prefix at the Electron request boundary, with fail-closed UI gate and display masking | [CII](CII) |
+SPARK는 Model Context Protocol(MCP)을 통한 로컬 도구 실행, Windows ChatGPT 앱의 화면 개선, 대화 Backup·Viewer, Custom Instruction Injector(CII)를 제공합니다. 네 모듈은 역할이 구분되어 있으며 공통 Windows Launcher로 관리할 수 있습니다.
 
-**[Getting Started](Getting-Started)** · **[Architecture](Architecture)** · **[Architecture QGate](Architecture-QGate)** · **[Release](Release)**
+## 1. SPARK 한눈에 보기
 
-## What version 0.0.2 means
+~~~mermaid
+flowchart LR
+    subgraph Chat["ChatGPT"]
+       Plugin["ChatGPT Plugin"]
+       Desktop["Windows ChatGPT 앱"]
+    end
+    Tunnel["Secure MCP Tunnel"]
+    subgraph PC["Windows PC · SPARK"]
+       T["spark_transport<br/>MCP 도구"]
+       U["spark_ui<br/>화면 · 메타데이터"]
+       L["spark_log<br/>Backup · Viewer"]
+       C["spark_cii<br/>Instruction"]
+       Work["허가된 파일·명령"]
+    end
+    Plugin <-->|"MCP"| Tunnel <-->|"암호화 연결"| T
+    T --> Work
+    U <-->|"CDP"| Desktop
+    L <-->|"대화 데이터"| Desktop
+    C <-->|"CDP"| Desktop
+~~~
 
-This is a **published source and test baseline**, not proof that every feature passed its final live end-to-end acceptance. The available Node regression suite and static checks are baselined independently of unobserved Electron-native IPC/TLS/server delivery and alternative CII submit paths. See the [QGate](Architecture-QGate).
+| 모듈 | 주요 기능 | Wiki 가이드 | 소스 매뉴얼 |
+|---|---|---|---|
+| **spark_transport** | Secure MCP Tunnel, MCP 도구, 접근 권한 | [spark_transport](spark_transport) | [전체 설치](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/TRANSPORT.md) |
+| **spark_ui** | Windows ChatGPT 테마·Route Monitor | [spark_ui](spark_ui) | [사용 가이드](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/UI.md) |
+| **spark_log** | 대화 Backup와 Offline Viewer | [spark_log](spark_log) | [사용 가이드](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/LOG.md) |
+| **spark_cii** | Instruction Prefix와 화면 표시 분리 | [spark_cii](spark_cii) | [사용 가이드](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/CII.md) |
 
-The [Public Source](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK) `main` branch has one independent root commit with message `public release`. It contains approved source, documentation and tests only. It does not include personal credentials, chat histories or runtime logs.
+## 2. 어떤 문서부터 읽어야 합니까?
 
-## Installation and operational ownership
+| 하고 싶은 일 | 먼저 열 문서 |
+|---|---|
+| SPARK를 처음 설치하기 | **[설치 시작하기](Getting-Started)** 및 [새 PC·에이전트 인계 문서](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/blob/main/doc/COLD_START.md) |
+| MCP 연결·인증·툴 호출에 문제가 있을 때 | [spark_transport](spark_transport) |
+| Windows ChatGPT 화면·모델·Effort 패널을 수정할 때 | [spark_ui](spark_ui) |
+| ChatGPT 대화를 Backup하거나 Viewer로 볼 때 | [spark_log](spark_log) |
+| 사용자 메시지의 Instruction Prefix를 관리할 때 | [spark_cii](spark_cii) |
+| 다른 에이전트에게 구조를 설명하거나 코드에 기여할 때 | [아키텍처](Architecture) |
+| 릴리스 범위·안전 기준을 확인할 때 | [릴리스 정책](Release) |
 
-Use the [Getting Started](Getting-Started) guide for installation and the [Transport](Transport) guide for app/tunnel connectivity. Local user settings, authorization and audit data remain outside the published source. Live Tray and watcher controls should be changed only with awareness of the active session.
+## 3. 시작 전 알아둘 구성 요소
 
-## Known limitations
+| 명칭 | 의미 |
+|---|---|
+| **Windows ChatGPT 앱** | spark_ui·spark_log·spark_cii가 대상으로 삼는 데스크톱 환경 |
+| **ChatGPT Plugins 관리 화면** | 사용자 Workspace에 spark_transport의 MCP 서버 연결을 설정하는 화면 |
+| **Secure MCP Tunnel** | ChatGPT Plugin과 로컬 Windows MCP 서버 사이 연결 |
+| **MCP Access Token** | spark_transport 서버 호출 인증 |
+| **Runtime API key** | Windows Tunnel Client의 OpenAI 인증 |
 
-CII local request-object rewriting and visual masking are **not** evidence of message receipt by ChatGPT servers. Accessibility, clipboard, edit, export, voice and additional native dispatch paths have separate verification gates. The absence of proof must not be reported as proof of success.
+처음 사용하신다면 **[설치 시작하기](Getting-Started)**에서 소스 준비부터 도구 검증까지 순서대로 진행하십시오.
 
-## Windows startup and recovery
+## 4. 설계·코드·기여
 
-The Windows launchers support user-login AutoStart, Tray supervision, Transport/tunnel recovery and CDP UI/CII watcher checks. A healthy service does not imply the taskbar icon is visible; real reboot/login and manual icon interactions are separately scoped tests.
+- [아키텍처](Architecture) — 네 모듈의 책임과 경계
+- [품질 게이트](Architecture-QGate) — 검증 방법과 결과의 관리 위치
+- [릴리스](Release) — 버전과 게시 절차
+- [SPARK Public 소스](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK)
+- [GitHub Issues](https://github.com/SPARK-SymbioticPersonalAIRoboticKeeper/SPARK/issues)
+
+**SPARK 0.0.2**의 기준 자료는 Public 소스와 연결된 모듈 매뉴얼입니다. 임시 실행 상태·시험 횟수는 Wiki 소개에 중복 기록하지 않습니다.
